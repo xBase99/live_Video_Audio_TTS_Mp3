@@ -3,90 +3,130 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🎬 라이브 방송 녹화 · 영한 번역 · 오디오 받아쓰기 · MP3 스튜디오</title>
+    <title>PRO STUDIO DVR · 라이브 방송 녹화 · AI 받아쓰기 · 영한 번역 & TTS</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --bg-studio: #070a10;
+            --bg-panel: #0d121c;
+            --bg-module: #131a29;
+            --border-subtle: #1e293b;
+            --border-accent: #334155;
+        }
         body {
             font-family: 'Noto Sans KR', 'Inter', sans-serif;
-            background-color: #0f172a;
+            background-color: var(--bg-studio);
             color: #e2e8f0;
+        }
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .studio-panel {
+            background: linear-gradient(180deg, rgba(19, 26, 41, 0.92) 0%, rgba(13, 18, 28, 0.98) 100%);
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7), inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
+        }
+        .studio-inset {
+            background-color: #06090f;
+            border: 1px solid #1a2333;
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.65);
         }
         ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
         }
         ::-webkit-scrollbar-track {
-            background: #1e293b;
-            border-radius: 4px;
+            background: #0b0f19;
         }
         ::-webkit-scrollbar-thumb {
-            background: #475569;
-            border-radius: 4px;
+            background: #334155;
+            border-radius: 3px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #64748b;
+            background: #475569;
         }
         @keyframes pulse-rec {
-            0%, 100% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.35); opacity: 0.45; }
+            0%, 100% { transform: scale(1); opacity: 1; box-shadow: 0 0 10px #f43f5e; }
+            50% { transform: scale(1.25); opacity: 0.4; box-shadow: 0 0 2px #f43f5e; }
         }
         .rec-dot {
             animation: pulse-rec 1.1s infinite ease-in-out;
         }
+        input[type="range"].studio-slider {
+            -webkit-appearance: none;
+            background: #1e293b;
+            height: 5px;
+            border-radius: 999px;
+        }
+        input[type="range"].studio-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #38bdf8;
+            cursor: pointer;
+            border: 2px solid #0f172a;
+            box-shadow: 0 0 8px rgba(56, 189, 248, 0.6);
+        }
     </style>
 </head>
-<body class="min-h-screen flex flex-col bg-slate-950 text-slate-100 select-none sm:select-auto">
+<body class="min-h-screen flex flex-col bg-[#070a10] text-slate-100 select-none sm:select-auto">
 
-    <!-- 상단 컴팩트 헤더 -->
-    <header class="bg-slate-900/95 border-b border-slate-800 sticky top-0 z-40 backdrop-blur-md">
-        <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2 min-w-0">
-                <span class="text-xl sm:text-2xl shrink-0">🎬</span>
+    <!-- 상단 프로덕션 콘솔 헤더 -->
+    <header class="bg-[#0b0f19]/95 border-b border-slate-800/90 sticky top-0 z-40 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-rose-950/50 border border-white/10 shrink-0">
+                    <span class="text-lg">🎛️</span>
+                </div>
                 <div class="truncate">
-                    <h1 class="text-sm sm:text-base font-bold text-white truncate">라이브 방송 녹화 · 영한 번역 · AI 받아쓰기 · MP3</h1>
-                    <p class="hidden sm:block text-[11px] text-slate-400">창 크기 축소·최소화·백그라운드 전환 시에도 녹화 및 캡처 완벽 유지</p>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-sm sm:text-base font-bold tracking-tight text-white truncate">EVERGREEN PRO STUDIO</h1>
+                        <span class="hidden md:inline-block text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded bg-sky-950/80 text-sky-400 border border-sky-800/60">MP4 · DIRECT AUDIO</span>
+                    </div>
+                    <p class="hidden sm:block text-[11px] text-slate-400">인터넷 방송 원음 고정 MP4 녹화 · AI 받아쓰기 · 영한 번역 · TTS 스튜디오</p>
                 </div>
             </div>
 
-            <!-- 백그라운드 상태 배지 -->
-            <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-                <div id="globalRecBadge" onclick="switchTab('record')" title="클릭하여 녹화 탭으로 이동"
-                    class="cursor-pointer flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-800 border border-slate-700 text-slate-300 hover:border-slate-500 transition-all">
+            <!-- 실시간 시스템 상태 배지 -->
+            <div class="flex items-center gap-2 flex-wrap">
+                <div id="globalRecBadge" onclick="switchTab('record')" title="클릭하여 녹화 콘솔로 이동"
+                    class="cursor-pointer flex items-center gap-2 px-3 py-1 rounded-lg text-[11px] font-bold bg-slate-900 border border-slate-700/80 text-slate-300 hover:border-slate-500 transition-all">
                     <span id="globalRecDot" class="w-2 h-2 rounded-full bg-slate-500"></span>
-                    <span id="globalRecLabel">녹화 대기</span>
-                    <span id="globalRecTimer" class="font-mono text-rose-400 hidden">00:00:00</span>
+                    <span id="globalRecLabel">STANDBY</span>
+                    <span id="globalRecTimer" class="font-mono-tech text-rose-400 hidden">00:00:00</span>
                 </div>
 
                 <div id="globalSttBadge" onclick="switchTab('transcribe')" title="클릭하여 받아쓰기 탭으로 이동"
-                    class="cursor-pointer flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-800 border border-slate-700 text-slate-300 hover:border-slate-500 transition-all">
+                    class="cursor-pointer flex items-center gap-2 px-3 py-1 rounded-lg text-[11px] font-bold bg-slate-900 border border-slate-700/80 text-slate-300 hover:border-slate-500 transition-all">
                     <span id="globalSttDot" class="w-2 h-2 rounded-full bg-slate-500"></span>
-                    <span id="globalSttLabel">받아쓰기 대기</span>
+                    <span id="globalSttLabel">STT IDLE</span>
                 </div>
             </div>
         </div>
 
-        <!-- 네비게이션 탭 바 -->
-        <nav class="max-w-7xl mx-auto px-2 sm:px-5 pb-2">
-            <div class="grid grid-cols-4 gap-1 sm:gap-2 bg-slate-950/80 p-1 rounded-xl border border-slate-800">
+        <!-- 콘솔 모드 스위처 -->
+        <nav class="max-w-7xl mx-auto px-3 sm:px-6 pb-2.5">
+            <div class="grid grid-cols-4 gap-1.5 bg-[#06090f] p-1 rounded-xl border border-slate-800/90">
                 <button id="tabBtn-record" onclick="switchTab('record')"
-                    class="tab-btn py-2 px-1.5 sm:px-3 rounded-lg text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1 sm:gap-1.5 bg-rose-600 text-white shadow-sm transition-all">
+                    class="tab-btn py-2 px-2 sm:px-3 rounded-lg text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5 bg-rose-600 text-white shadow-md shadow-rose-950/60 transition-all">
                     <span>🎥</span>
-                    <span class="truncate">방송 녹화</span>
+                    <span class="truncate">방송 MP4 녹화</span>
                 </button>
                 <button id="tabBtn-transcribe" onclick="switchTab('transcribe')"
-                    class="tab-btn py-2 px-1.5 sm:px-3 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1 sm:gap-1.5 text-slate-400 hover:text-white hover:bg-slate-800/70 transition-all">
+                    class="tab-btn py-2 px-2 sm:px-3 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1.5 text-slate-400 hover:text-white hover:bg-slate-800/60 transition-all">
                     <span>🎧</span>
                     <span class="truncate">오디오 받아쓰기</span>
                 </button>
                 <button id="tabBtn-translate" onclick="switchTab('translate')"
-                    class="tab-btn py-2 px-1.5 sm:px-3 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1 sm:gap-1.5 text-slate-400 hover:text-white hover:bg-slate-800/70 transition-all">
+                    class="tab-btn py-2 px-2 sm:px-3 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1.5 text-slate-400 hover:text-white hover:bg-slate-800/60 transition-all">
                     <span>⚡</span>
                     <span class="truncate">영한 번역·TTS</span>
                 </button>
                 <button id="tabBtn-mp3" onclick="switchTab('mp3')"
-                    class="tab-btn py-2 px-1.5 sm:px-3 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1 sm:gap-1.5 text-slate-400 hover:text-white hover:bg-slate-800/70 transition-all">
+                    class="tab-btn py-2 px-2 sm:px-3 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1.5 text-slate-400 hover:text-white hover:bg-slate-800/60 transition-all">
                     <span>🎵</span>
                     <span class="truncate">MP3 저장</span>
                 </button>
@@ -94,81 +134,119 @@
         </nav>
     </header>
 
-    <!-- 메인 작업 영역 -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-5 py-4">
+    <!-- 메인 워크스페이스 -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4">
 
-        <!-- TAB 1: 방송 녹화 -->
+        <!-- TAB 1: 프로 방송 MP4 녹화 콘솔 -->
         <section id="panel-record" class="space-y-4">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-                <div class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-4 shadow-lg">
+
+                <!-- 좌측: 마스터 녹화 & 오디오 라우팅 제어부 (5 cols) -->
+                <div class="lg:col-span-5 studio-panel rounded-2xl p-4 sm:p-5 space-y-4">
                     <div class="flex items-center justify-between border-b border-slate-800 pb-3">
                         <div>
-                            <h2 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
-                                <span>📡</span>
-                                <span>인터넷 라이브 방송 · 화면 녹화</span>
-                            </h2>
-                            <p class="text-[11px] text-slate-400 mt-0.5">백그라운드에서 오디오를 포함해 끊김 없이 녹화됩니다[cite: 1].</p>
+                            <div class="flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+                                <h2 class="text-sm sm:text-base font-bold text-white tracking-tight">MASTER DVR CONSOLE</h2>
+                            </div>
+                            <p class="text-[11px] text-slate-400 mt-0.5">인터넷 방송 오디오 전용 · 볼륨 독립 고정(0dB) · MP4 출력</p>
                         </div>
+                        <span class="text-[10px] font-mono-tech font-bold px-2 py-1 rounded bg-emerald-950/90 text-emerald-400 border border-emerald-800/70">
+                            GAIN LOCKED 100%
+                        </span>
                     </div>
 
-                    <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 flex items-center justify-between gap-2">
+                    <!-- 디지털 타임코드 & 상태 LCD -->
+                    <div class="studio-inset rounded-xl p-4 flex items-center justify-between gap-3">
                         <div>
-                            <div class="text-[11px] text-slate-400 font-semibold flex items-center gap-1.5">
+                            <div class="text-[11px] text-slate-400 font-semibold flex items-center gap-2">
                                 <span id="recPanelDot" class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
-                                <span id="recStateText">녹화 준비 완료</span>
+                                <span id="recStateText" class="uppercase tracking-wider font-mono-tech">READY TO CAPTURE</span>
                             </div>
-                            <div id="recDurationDisplay" class="text-2xl sm:text-3xl font-mono font-bold text-white tracking-wider mt-1">
+                            <div id="recDurationDisplay" class="text-3xl sm:text-4xl font-mono-tech font-bold text-white tracking-widest mt-1.5">
                                 00:00:00
                             </div>
                         </div>
-                        <div class="text-right">
-                            <div class="text-[11px] text-slate-400 font-semibold">예상 파일 크기</div>
-                            <div id="recSizeDisplay" class="text-base sm:text-lg font-mono font-bold text-emerald-400 mt-1">
+                        <div class="text-right border-l border-slate-800/90 pl-3">
+                            <div class="text-[10px] text-slate-400 font-semibold uppercase tracking-wider">BUFFER SIZE</div>
+                            <div id="recSizeDisplay" class="text-base sm:text-lg font-mono-tech font-bold text-sky-400 mt-1">
                                 0.00 MB
                             </div>
-                            <div id="recCodecTag" class="text-[10px] text-slate-500 font-mono mt-0.5">AUTO CODEC</div>
+                            <div id="recCodecTag" class="text-[10px] text-amber-400 font-mono-tech mt-0.5">MP4 (H.264/AAC)</div>
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <!-- 실시간 스튜디오 사운드 바 (VU Meter & Spectrum) -->
+                    <div class="studio-inset rounded-xl p-3.5 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-bold text-slate-300 flex items-center gap-1.5">
+                                <span>📊</span>
+                                <span>인터넷 오디오 실시간 사운드 바</span>
+                            </span>
+                            <div class="flex items-center gap-2">
+                                <span id="recAudioDbLabel" class="text-[11px] font-mono-tech font-bold text-emerald-400">-∞ dB</span>
+                                <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-sky-300 font-mono-tech">REC 100% 고정</span>
+                            </div>
+                        </div>
+
+                        <!-- 고해상도 캔버스 사운드 바 -->
+                        <div class="relative h-14 w-full bg-[#030508] rounded-lg border border-slate-800/90 overflow-hidden p-1">
+                            <canvas id="recSoundBarCanvas" class="w-full h-full block"></canvas>
+                        </div>
+
+                        <!-- 독립 모니터링 볼륨 슬라이더 (녹화 음량에 영향 없음) -->
+                        <div class="pt-1 flex items-center justify-between gap-3 border-t border-slate-800/80">
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <button type="button" id="btnMonitorMute" onclick="toggleMonitorMute()"
+                                    class="text-xs px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold border border-slate-700">
+                                    🔇 모니터 음소거
+                                </button>
+                            </div>
+                            <div class="flex items-center gap-2 flex-1">
+                                <span class="text-[10px] text-slate-400 whitespace-nowrap">내 스피커 볼륨:</span>
+                                <input type="range" id="recMonitorVolume" min="0" max="100" value="0" oninput="updateMonitorVolume(this.value)"
+                                    class="studio-slider w-full">
+                                <span id="recMonitorVolText" class="text-[11px] font-mono-tech text-slate-300 w-8 text-right">0%</span>
+                            </div>
+                        </div>
+                        <p class="text-[10px] text-slate-400 leading-snug">
+                            ※ 내 스피커 볼륨을 0%로 줄이거나 음소거해도 <strong>녹화 파일에는 방송 원음(100%)이 그대로 녹음</strong>됩니다.
+                        </p>
+                    </div>
+
+                    <!-- 비디오/오디오 파라미터 설정 -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                         <div>
-                            <label for="recResolution" class="block text-[11px] font-bold text-slate-300 mb-1">해상도</label>
-                            <select id="recResolution" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs font-semibold text-white focus:outline-none focus:border-rose-500">
+                            <label for="recResolution" class="block text-[11px] font-bold text-slate-300 mb-1">해상도 (Resolution)</label>
+                            <select id="recResolution" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-2 text-xs font-semibold text-white focus:outline-none focus:border-sky-500">
                                 <option value="1080">1080p Full HD</option>
                                 <option value="720" selected>720p HD (권장)</option>
-                                <option value="native">원본 크기</option>
+                                <option value="native">원본 해상도</option>
                             </select>
                         </div>
 
                         <div>
                             <label for="recBitrate" class="block text-[11px] font-bold text-slate-300 mb-1">화질 비트레이트</label>
-                            <select id="recBitrate" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs font-semibold text-white focus:outline-none focus:border-rose-500">
-                                <option value="2500000">표준 화질 (2.5 Mbps)</option>
+                            <select id="recBitrate" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-2 text-xs font-semibold text-white focus:outline-none focus:border-sky-500">
+                                <option value="2500000">표준 (2.5 Mbps)</option>
                                 <option value="5000000" selected>고화질 (5.0 Mbps)</option>
                                 <option value="8000000">초고화질 (8.0 Mbps)</option>
                             </select>
                         </div>
 
                         <div>
-                            <label for="recFormat" class="block text-[11px] font-bold text-slate-300 mb-1">저장 파일 형식</label>
-                            <select id="recFormat" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs font-semibold text-white focus:outline-none focus:border-rose-500">
-                                <option value="auto" selected>자동 최적 (MP4/WebM)</option>
-                                <option value="mp4">MP4 (.mp4)</option>
+                            <label for="recFormat" class="block text-[11px] font-bold text-slate-300 mb-1">저장 컨테이너</label>
+                            <select id="recFormat" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-2 text-xs font-semibold text-sky-300 focus:outline-none focus:border-sky-500">
+                                <option value="mp4" selected>MP4 (.mp4 기본)</option>
                                 <option value="webm">WebM (.webm)</option>
                             </select>
                         </div>
-
-                        <div class="flex flex-col justify-end gap-1.5">
-                            <label class="flex items-center gap-2 bg-slate-800/80 border border-slate-700 rounded-xl px-3 py-2 text-xs font-semibold text-slate-200 cursor-pointer">
-                                <input type="checkbox" id="recMixMic" class="accent-rose-500 rounded">
-                                <span>🎙️ 내 마이크 소리도 함께 믹싱</span>
-                            </label>
-                        </div>
                     </div>
 
+                    <!-- 트랜스포트 제어 버튼 -->
                     <div class="grid grid-cols-3 gap-2 pt-1">
                         <button id="btnRecStart" onclick="startLiveRecording()"
-                            class="col-span-3 sm:col-span-1 py-3 px-3 bg-rose-600 hover:bg-rose-500 active:scale-[0.99] text-white text-xs sm:text-sm font-bold rounded-xl shadow-md transition-all flex items-center justify-center gap-1.5 disabled:opacity-40">
+                            class="col-span-3 sm:col-span-1 py-3 px-3 bg-gradient-to-r from-rose-600 to-rose-500 hover:from-rose-500 hover:to-rose-400 active:scale-[0.99] text-white text-xs sm:text-sm font-bold rounded-xl shadow-lg shadow-rose-950/60 transition-all flex items-center justify-center gap-1.5 disabled:opacity-40">
                             <span>🔴</span>
                             <span>녹화 시작</span>
                         </button>
@@ -186,61 +264,66 @@
                         </button>
                     </div>
 
-                    <div class="bg-indigo-950/40 border border-indigo-800/50 rounded-xl p-3 space-y-2">
-                        <label class="flex items-center gap-2 text-xs font-bold text-indigo-200 cursor-pointer">
-                            <input type="checkbox" id="recPreviewToggle" checked onchange="toggleLivePreviewVisibility()" class="accent-indigo-400 rounded">
-                            <span>👁️ 실시간 미리보기 화면 표시</span>
-                        </label>
+                    <div class="bg-sky-950/30 border border-sky-800/50 rounded-xl p-3 space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <label class="flex items-center gap-2 text-xs font-bold text-sky-200 cursor-pointer">
+                                <input type="checkbox" id="recPreviewToggle" checked onchange="toggleLivePreviewVisibility()" class="accent-sky-400 rounded">
+                                <span>👁️ 실시간 방송 모니터 표시</span>
+                            </label>
+                            <span class="text-[10px] font-mono-tech text-sky-400">MIC DISABLED (INTERNET ONLY)</span>
+                        </div>
                         <p class="text-[11px] text-slate-400 leading-relaxed">
-                            💡 <strong>오디오 누락 방지 팁:</strong> 공유 팝업에서 반드시 <strong>[오디오 공유]</strong> 또는 <strong>[탭 오디오 공유]</strong>를 체크해야 방송 소리가 함께 녹음됩니다[cite: 1].
+                            💡 공유 창이 뜨면 녹화할 탭/화면을 고르고 반드시 하단의 <strong>[탭 오디오 공유]</strong> 스위치를 켜세요. 외부 마이크 소리는 차단되고 인터넷 방송 소리만 녹음됩니다.
                         </p>
                     </div>
                 </div>
 
+                <!-- 우측: 프리뷰 모니터 & MP4 저장 데크 (7 cols) -->
                 <div class="lg:col-span-7 space-y-4">
-                    <div id="livePreviewCard" class="bg-slate-900 border border-slate-800 rounded-2xl p-3 sm:p-4 shadow-lg">
-                        <div class="flex items-center justify-between mb-2">
-                            <span class="text-xs font-bold text-slate-300 flex items-center gap-1.5">
-                                <span>🖥️</span>
-                                <span>실시간 캡처 모니터</span>
+                    <div id="livePreviewCard" class="studio-panel rounded-2xl p-3.5 sm:p-4">
+                        <div class="flex items-center justify-between mb-2.5">
+                            <span class="text-xs font-bold text-slate-200 flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                <span>PROGRAM MONITOR · 실시간 방송 화면</span>
                             </span>
-                            <span id="recResolutionBadge" class="text-[11px] font-mono text-slate-400 bg-slate-800 px-2 py-0.5 rounded-md">
-                                신호 대기 중
+                            <span id="recResolutionBadge" class="text-[11px] font-mono-tech text-slate-300 bg-slate-900 border border-slate-700 px-2.5 py-0.5 rounded-md">
+                                NO SIGNAL
                             </span>
                         </div>
-                        <div class="relative w-full aspect-video bg-slate-950 rounded-xl overflow-hidden border border-slate-800 flex items-center justify-center">
+                        <div class="relative w-full aspect-video bg-[#030508] rounded-xl overflow-hidden border border-slate-800 flex items-center justify-center shadow-inner">
                             <video id="recLiveVideo" autoplay muted playsinline class="w-full h-full object-contain"></video>
-                            <div id="recVideoPlaceholder" class="absolute inset-0 flex flex-col items-center justify-center text-center p-4 pointer-events-none">
-                                <span class="text-3xl mb-2">📺</span>
-                                <p class="text-xs sm:text-sm font-semibold text-slate-300">[🔴 녹화 시작]을 누르고 녹화할 방송 탭이나 창을 선택하세요[cite: 1]</p>
-                                <p class="text-[11px] text-slate-500 mt-1">반드시 하단의 '오디오 공유'를 체크해 주세요.</p>
+                            <div id="recVideoPlaceholder" class="absolute inset-0 flex flex-col items-center justify-center text-center p-5 pointer-events-none">
+                                <div class="w-12 h-12 rounded-2xl bg-slate-900/90 border border-slate-800 flex items-center justify-center text-2xl mb-3">📺</div>
+                                <p class="text-xs sm:text-sm font-bold text-slate-200">[🔴 녹화 시작] 버튼을 눌러 인터넷 방송 탭이나 창을 선택하세요</p>
+                                <p class="text-[11px] text-slate-400 mt-1">공유 팝업에서 '오디오 공유'를 켜면 볼륨을 줄여도 원음 그대로 MP4로 녹화됩니다.</p>
                             </div>
                         </div>
                     </div>
 
-                    <div id="recResultCard" class="bg-slate-900 border-2 border-emerald-700/70 rounded-2xl p-4 shadow-lg space-y-3">
+                    <!-- MP4 파일 출력 & 저장 데크 -->
+                    <div id="recResultCard" class="studio-panel border-emerald-700/60 rounded-2xl p-4 space-y-3">
                         <div class="flex flex-wrap items-center justify-between gap-2">
-                            <div class="flex items-center gap-2">
-                                <span class="text-lg">💾</span>
+                            <div class="flex items-center gap-2.5">
+                                <span class="text-xl">💾</span>
                                 <div>
-                                    <h3 class="text-xs sm:text-sm font-bold text-emerald-300">녹화 파일 저장소</h3>
-                                    <p id="recSavedMeta" class="text-[11px] text-slate-400">녹화를 종료하면 이곳에서 영상을 바로 파일로 저장할 수 있습니다.</p>
+                                    <h3 class="text-xs sm:text-sm font-bold text-emerald-300">MP4 마스터 파일 저장소</h3>
+                                    <p id="recSavedMeta" class="text-[11px] text-slate-400">녹화를 종료하면 즉시 미리보기 재생 및 MP4 파일로 저장할 수 있습니다.</p>
                                 </div>
                             </div>
-                            <span id="recSavedSizeBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-800">
-                                대기 중
+                            <span id="recSavedSizeBadge" class="text-[11px] font-mono-tech font-bold px-2.5 py-1 rounded-lg bg-emerald-950 text-emerald-300 border border-emerald-800">
+                                STANDBY
                             </span>
                         </div>
 
-                        <video id="recPlaybackVideo" controls playsinline class="w-full max-h-56 bg-slate-950 rounded-xl border border-slate-800 hidden"></video>
+                        <video id="recPlaybackVideo" controls playsinline class="w-full max-h-60 bg-[#030508] rounded-xl border border-slate-800 hidden"></video>
 
                         <div class="flex flex-col sm:flex-row gap-2">
-                            <input type="text" id="recDownloadFilename" value="live_broadcast_record.webm"
-                                class="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-medium text-white focus:outline-none focus:border-emerald-500">
+                            <input type="text" id="recDownloadFilename" value="live_broadcast_record.mp4"
+                                class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-mono-tech text-white focus:outline-none focus:border-emerald-500">
                             <button id="btnDownloadRecording" onclick="downloadRecordedVideo()" disabled
-                                class="py-2.5 px-5 bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white text-xs sm:text-sm font-bold rounded-xl shadow-md transition-all flex items-center justify-center gap-2 disabled:opacity-40 shrink-0">
+                                class="py-2.5 px-5 bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white text-xs sm:text-sm font-bold rounded-xl shadow-lg shadow-emerald-950/50 transition-all flex items-center justify-center gap-2 disabled:opacity-40 shrink-0">
                                 <span>⬇️</span>
-                                <span id="btnDownloadRecLabel">녹화 영상 저장</span>
+                                <span id="btnDownloadRecLabel">MP4 파일 저장</span>
                             </button>
                         </div>
                     </div>
@@ -250,7 +333,7 @@
 
         <!-- TAB 2: 오디오 받아쓰기 -->
         <section id="panel-transcribe" class="hidden space-y-4">
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-lg space-y-4">
+            <div class="studio-panel rounded-2xl p-4 sm:p-5 space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
                     <div>
                         <h2 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
@@ -261,7 +344,7 @@
                     </div>
 
                     <div class="flex flex-wrap items-center gap-2">
-                        <select id="whisperLang" class="bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs font-semibold text-white focus:outline-none focus:border-indigo-500">
+                        <select id="whisperLang" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-semibold text-white focus:outline-none focus:border-indigo-500">
                             <option value="en" selected>인식 언어: 영어 (English)</option>
                             <option value="ko">인식 언어: 한국어 (Korean)</option>
                             <option value="auto">인식 언어: 자동 (영어·한국어)</option>
@@ -281,12 +364,13 @@
                 </div>
 
                 <div class="flex flex-wrap gap-2 items-center text-xs">
-                  <button id="btnMicStart" onclick="startMicRecognition()" class="px-3 py-2 rounded-lg bg-emerald-700 font-bold">🎙️ 마이크 빠른 받아쓰기 시작</button>
-                  <button id="btnMicStop" onclick="stopMicRecognition()" disabled class="px-3 py-2 rounded-lg bg-slate-700 disabled:opacity-40">⏹️ 마이크 중지</button>
-                  <button onclick="downloadTranscript()" class="px-3 py-2 rounded-lg bg-indigo-700">💾 받아쓰기 TXT 저장</button>
-                  <span class="text-slate-400">방송 탭 음성은 위의 받아쓰기 시작 버튼을 사용하세요.</span>
+                    <button id="btnMicStart" onclick="startMicRecognition()" class="px-3 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-600 font-bold">🎙️ 마이크 빠른 받아쓰기 시작</button>
+                    <button id="btnMicStop" onclick="stopMicRecognition()" disabled class="px-3 py-2 rounded-lg bg-slate-700 disabled:opacity-40">⏹️ 마이크 중지</button>
+                    <button onclick="downloadTranscript()" class="px-3 py-2 rounded-lg bg-indigo-700 hover:bg-indigo-600 font-semibold">💾 받아쓰기 TXT 저장</button>
+                    <span class="text-slate-400">방송 탭 음성은 위의 받아쓰기 시작 버튼을 사용하세요.</span>
                 </div>
-                <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+
+                <div class="studio-inset rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div class="flex items-center gap-2 text-xs font-medium text-slate-300">
                         <span id="captureStatusDot" class="w-2.5 h-2.5 rounded-full bg-slate-500 shrink-0"></span>
                         <span id="captureStatusText">대기 중 — [받아쓰기 시작]을 누르고 오디오가 재생 중인 탭을 선택하세요.</span>
@@ -325,27 +409,27 @@
                     </div>
                     <textarea id="txtSrc" oninput="syncAllTextViews('src')"
                         placeholder="탭 오디오 음성이 이곳에 실시간으로 입력됩니다."
-                        class="w-full h-64 sm:h-80 p-3.5 rounded-xl border border-slate-700 bg-slate-950 text-slate-100 focus:border-indigo-500 outline-none resize-none text-sm leading-relaxed"></textarea>
+                        class="w-full h-64 sm:h-80 p-3.5 rounded-xl border border-slate-700 bg-[#06090f] text-slate-100 focus:border-indigo-500 outline-none resize-none text-sm leading-relaxed"></textarea>
                 </div>
             </div>
         </section>
 
         <!-- TAB 3: 영한 번역 및 TTS 플레이어 -->
         <section id="panel-translate" class="hidden space-y-4">
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-lg space-y-4">
+            <div class="studio-panel rounded-2xl p-4 sm:p-5 space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2.5 border-b border-slate-800 pb-3">
                     <div class="flex flex-wrap items-center gap-2">
-                        <div class="flex items-center bg-slate-800 border border-slate-700 rounded-xl px-2.5 py-1.5">
+                        <div class="flex items-center bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1.5">
                             <label for="srcLang" class="text-xs font-semibold text-slate-400 mr-1.5">원문:</label>
                             <select id="srcLang" class="bg-transparent text-xs font-bold text-white focus:outline-none cursor-pointer"></select>
                         </div>
 
                         <button onclick="swapLanguages()" title="언어 맞바꾸기"
-                            class="p-1.5 px-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold">
+                            class="p-1.5 px-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 text-xs font-bold">
                             ⇄
                         </button>
 
-                        <div class="flex items-center bg-slate-800 border border-slate-700 rounded-xl px-2.5 py-1.5">
+                        <div class="flex items-center bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1.5">
                             <label for="tgtLang" class="text-xs font-semibold text-slate-400 mr-1.5">번역:</label>
                             <select id="tgtLang" class="bg-transparent text-xs font-bold text-white focus:outline-none cursor-pointer"></select>
                         </div>
@@ -358,7 +442,7 @@
                     </div>
 
                     <div class="flex items-center gap-1.5">
-                        <button onclick="copyTranslated()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 border border-slate-700">
+                        <button onclick="copyTranslated()" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-xs font-semibold text-slate-200 border border-slate-700">
                             📋 번역 복사
                         </button>
                         <button onclick="sendToMp3Panel('tgt'); switchTab('mp3');" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white">
@@ -387,7 +471,7 @@
                         </div>
                         <textarea id="txtSrcMirror" oninput="syncAllTextViews('srcMirror')"
                             placeholder="원문을 입력하세요."
-                            class="w-full h-56 sm:h-64 p-3 rounded-xl border border-slate-700 bg-slate-950 text-slate-100 focus:border-indigo-500 outline-none resize-none text-sm leading-relaxed"></textarea>
+                            class="w-full h-56 sm:h-64 p-3 rounded-xl border border-slate-700 bg-[#06090f] text-slate-100 focus:border-indigo-500 outline-none resize-none text-sm leading-relaxed"></textarea>
                     </div>
 
                     <div class="space-y-1.5">
@@ -399,17 +483,18 @@
                         </div>
                         <textarea id="txtTgt" oninput="syncAllTextViews('txtTgt')"
                             placeholder="번역 결과가 표시됩니다."
-                            class="w-full h-56 sm:h-64 p-3 rounded-xl border border-slate-700 bg-slate-950 text-slate-100 focus:border-indigo-500 outline-none resize-none text-sm leading-relaxed"></textarea>
+                            class="w-full h-56 sm:h-64 p-3 rounded-xl border border-slate-700 bg-[#06090f] text-slate-100 focus:border-indigo-500 outline-none resize-none text-sm leading-relaxed"></textarea>
                     </div>
                 </div>
 
-                <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2.5">
+                <div class="studio-inset rounded-xl p-3 flex flex-wrap items-center justify-between gap-2.5">
                     <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[200px]">
                         <span class="text-xs font-bold text-slate-300 shrink-0">🎙️ TTS 음성:</span>
-                        <select id="webTtsVoiceSelect" class="bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white flex-1 max-w-xs">
-                            <option value="female" selected>여성 음성 (기본)</option><option value="male">남성 음성</option>
+                        <select id="webTtsVoiceSelect" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white flex-1 max-w-xs">
+                            <option value="female" selected>여성 음성 (기본)</option>
+                            <option value="male">남성 음성</option>
                         </select>
-                        <div class="flex items-center gap-1 bg-slate-800 border border-slate-700 rounded-lg px-2 py-1">
+                        <div class="flex items-center gap-1 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1">
                             <span class="text-[11px] text-slate-400">속도:</span>
                             <select id="webTtsRate" class="bg-transparent text-xs font-bold text-white focus:outline-none">
                                 <option value="0.8">0.8x</option>
@@ -437,14 +522,16 @@
 
         <!-- TAB 4: MP3 저장 -->
         <section id="panel-mp3" class="hidden space-y-4">
-            <div class="max-w-3xl mx-auto bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-lg space-y-4">
-                <p class="text-xs text-amber-200 bg-amber-950/40 border border-amber-800 rounded-lg p-2">MP3 저장은 Windows 보조 서버가 필요합니다. ZIP의 START_TTS_SERVER.bat 실행 후 사용하세요. 미리듣기는 서버 없이 가능합니다.</p>
+            <div class="max-w-3xl mx-auto studio-panel rounded-2xl p-4 sm:p-6 space-y-4">
+                <p class="text-xs text-amber-200 bg-amber-950/40 border border-amber-800 rounded-lg p-2.5">
+                    MP3 저장은 Windows 보조 서버가 필요합니다. ZIP의 <strong>START_TTS_SERVER.bat</strong> 실행 후 사용하세요.
+                </p>
                 <div class="border-b border-slate-800 pb-3">
                     <h2 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
                         <span>🎵</span>
                         <span>영어·한국어 MP3 음성 생성 및 파일 저장</span>
                     </h2>
-                    <p class="text-[11px] text-slate-400 mt-0.5">Windows 음성 생성 서비스를 통해 MP3 파일로 저장합니다.</p>
+                    <p class="text-[11px] text-slate-400 mt-0.5">Windows 음성 생성 서비스를 통해 고음질 MP3 파일로 저장합니다.</p>
                 </div>
 
                 <div>
@@ -455,7 +542,7 @@
                             📝 원문 텍스트
                         </button>
                         <button type="button" id="tgtChoiceBtn" onclick="selectMp3Source('tgt')"
-                            class="py-2.5 px-3 rounded-xl text-xs font-semibold border border-slate-700 bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all">
+                            class="py-2.5 px-3 rounded-xl text-xs font-semibold border border-slate-700 bg-slate-900 text-slate-300 hover:bg-slate-800 transition-all">
                             ✨ 번역된 텍스트
                         </button>
                     </div>
@@ -464,34 +551,33 @@
                 <div>
                     <div class="flex items-center justify-between mb-1">
                         <label for="mp3TextEditor" class="text-xs font-bold text-slate-300">2. 문장 편집</label>
-                        <span id="mp3CharBadge" class="text-[11px] font-semibold text-slate-400">0자</span>
+                        <span id="mp3CharBadge" class="text-[11px] font-mono-tech font-semibold text-slate-400">0자</span>
                     </div>
                     <textarea id="mp3TextEditor" oninput="updateMp3CharCount()"
                         placeholder="MP3로 변환할 텍스트를 입력하세요."
-                        class="w-full h-36 p-3.5 rounded-xl border border-slate-700 bg-slate-950 text-slate-100 focus:border-indigo-500 outline-none resize-none text-sm leading-relaxed"></textarea>
+                        class="w-full h-36 p-3.5 rounded-xl border border-slate-700 bg-[#06090f] text-slate-100 focus:border-indigo-500 outline-none resize-none text-sm leading-relaxed"></textarea>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label for="mp3AccentSelect" class="block text-xs font-bold text-slate-300 mb-1">3. 발음 언어 선택</label>
-                        <select id="mp3AccentSelect" class="w-full px-3 py-2.5 rounded-xl border border-slate-700 bg-slate-800 text-xs font-bold text-white focus:outline-none focus:border-indigo-500">
+                        <select id="mp3AccentSelect" class="w-full px-3 py-2.5 rounded-xl border border-slate-700 bg-slate-900 text-xs font-bold text-white focus:outline-none focus:border-indigo-500">
                             <option value="auto" selected>🌐 영어·한국어 자동 전환</option>
                             <option value="en-US">🇺🇸 영어 (미국 발음)</option>
                             <option value="ko-KR">🇰🇷 한국어</option>
-                            
                         </select>
                     </div>
 
                     <div>
                         <label for="mp3GenderSelect" class="block text-xs font-bold text-slate-300 mb-1">목소리 선택</label>
-                        <select id="mp3GenderSelect" class="w-full px-3 py-2.5 rounded-xl border border-slate-700 bg-slate-800 text-xs font-bold text-white">
+                        <select id="mp3GenderSelect" class="w-full px-3 py-2.5 rounded-xl border border-slate-700 bg-slate-900 text-xs font-bold text-white">
                             <option value="female" selected>여성 (기본)</option>
                             <option value="male">남성</option>
                         </select>
                     </div>
                     <div>
                         <label for="mp3SpeedSelect" class="block text-xs font-bold text-slate-300 mb-1">읽기 속도</label>
-                        <select id="mp3SpeedSelect" class="w-full px-3 py-2.5 rounded-xl border border-slate-700 bg-slate-800 text-xs font-bold text-white">
+                        <select id="mp3SpeedSelect" class="w-full px-3 py-2.5 rounded-xl border border-slate-700 bg-slate-900 text-xs font-bold text-white">
                             <option value="-20%">느리게 (0.8배)</option>
                             <option value="+0%" selected>보통 (1.0배)</option>
                             <option value="+20%">빠르게 (1.2배)</option>
@@ -500,7 +586,7 @@
                     <div>
                         <label for="mp3FileName" class="block text-xs font-bold text-slate-300 mb-1">4. 저장 파일명</label>
                         <input type="text" id="mp3FileName" value="voice_output.mp3"
-                            class="w-full px-3 py-2.5 rounded-xl border border-slate-700 bg-slate-800 text-xs font-medium text-white focus:outline-none focus:border-indigo-500">
+                            class="w-full px-3 py-2.5 rounded-xl border border-slate-700 bg-slate-900 text-xs font-mono-tech text-white focus:outline-none focus:border-indigo-500">
                     </div>
                 </div>
 
@@ -523,14 +609,14 @@
                     <button id="mp3StopButton" type="button" onclick="stopAllTts()" class="px-4 py-2 rounded-lg bg-rose-600 text-white text-xs font-bold">⏹️ 정지</button>
                     <span id="ttsPlaybackStatus" role="status" aria-live="polite" class="text-xs text-emerald-300">● 대기 중</span>
                 </div>
-                <div id="mp3StatusBox" class="text-xs font-medium px-3.5 py-2.5 rounded-xl bg-slate-950 text-slate-300 border border-slate-800">
+                <div id="mp3StatusBox" class="text-xs font-medium px-3.5 py-2.5 rounded-xl bg-[#06090f] text-slate-300 border border-slate-800">
                     💡 문장과 언어를 선택한 뒤 <strong>[🎵 MP3 음성 생성하기]</strong>를 누르세요.
                 </div>
 
                 <div class="bg-emerald-950/30 border border-emerald-800/60 rounded-2xl p-4 space-y-3">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-bold text-emerald-300">🎧 생성된 MP3 미리듣기 & 저장</span>
-                        <span id="mp3FileSizeTag" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-800">
+                        <span id="mp3FileSizeTag" class="text-[11px] font-mono-tech font-bold px-2.5 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-800">
                             대기 중
                         </span>
                     </div>
@@ -547,11 +633,10 @@
         </section>
     </main>
 
-    <script type="application/json" id="evergreenVersion">{"version":"TTS-control-fix"}</script>
     <!-- 토스트 컨테이너 -->
     <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-    <!-- Transformers.js 로컬 Whisper 로더 -->
+    <!-- 로컬 Whisper 로더 -->
     <script type="module">
         import { pipeline, env } from 'https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2';
         env.allowLocalModels = false;
@@ -581,10 +666,16 @@
         `;
         const bgWorker = new Worker(URL.createObjectURL(new Blob([workerCode], { type: 'application/javascript' })));
 
+        // 녹화 및 독립 오디오 라우팅 상태 변수
         let screenRecorder = null;
         let recDisplayStream = null;
-        let recMicStream = null;
-        let recMixAudioCtx = null;
+        let recAudioCtx = null;
+        let recAnalyser = null;
+        let recMonitorGainNode = null;
+        let recSoundBarAnimId = null;
+        let isMonitorMuted = true;
+        let lastMonitorVol = 0.5;
+
         let recordedChunks = [];
         let recordedBytes = 0;
         let recStartTimestamp = 0;
@@ -593,8 +684,9 @@
         let isRecording = false;
         let isRecPaused = false;
         let recordedBlobUrl = null;
-        let recordedFileExt = 'webm';
+        let recordedFileExt = 'mp4';
 
+        // 받아쓰기 상태 변수
         let sttMediaStream = null;
         let sttAudioContext = null;
         let sttAnalyserNode = null;
@@ -604,6 +696,7 @@
         let whisperTranscriber = null;
         let isWhisperLoading = false;
 
+        // MP3 / TTS 상태 변수
         let selectedMp3Source = 'src';
         let currentMp3BlobUrl = null;
         let currentMp3Blob = null;
@@ -632,10 +725,10 @@
         function switchTab(tabName) {
             const tabs = ['record', 'transcribe', 'translate', 'mp3'];
             const activeColors = {
-                record: 'bg-rose-600 text-white shadow-sm',
-                transcribe: 'bg-indigo-600 text-white shadow-sm',
-                translate: 'bg-indigo-600 text-white shadow-sm',
-                mp3: 'bg-emerald-600 text-white shadow-sm'
+                record: 'bg-rose-600 text-white shadow-md shadow-rose-950/60',
+                transcribe: 'bg-indigo-600 text-white shadow-md shadow-indigo-950/60',
+                translate: 'bg-indigo-600 text-white shadow-md shadow-indigo-950/60',
+                mp3: 'bg-emerald-600 text-white shadow-md shadow-emerald-950/60'
             };
 
             tabs.forEach(t => {
@@ -643,10 +736,10 @@
                 const btn = document.getElementById(`tabBtn-${t}`);
                 if (t === tabName) {
                     panel.classList.remove('hidden');
-                    btn.className = `tab-btn py-2 px-1.5 sm:px-3 rounded-lg text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1 sm:gap-1.5 transition-all ${activeColors[t]}`;
+                    btn.className = `tab-btn py-2 px-2 sm:px-3 rounded-lg text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5 transition-all ${activeColors[t]}`;
                 } else {
                     panel.classList.add('hidden');
-                    btn.className = 'tab-btn py-2 px-1.5 sm:px-3 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1 sm:gap-1.5 text-slate-400 hover:text-white hover:bg-slate-800/70 transition-all';
+                    btn.className = 'tab-btn py-2 px-2 sm:px-3 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1.5 text-slate-400 hover:text-white hover:bg-slate-800/60 transition-all';
                 }
             });
         }
@@ -669,10 +762,7 @@
             document.getElementById('mp3TextEditor').value = defaultSample;
             updateMp3CharCount();
 
-            loadWebSpeechVoices();
-            if ('speechSynthesis' in window) {
-                window.speechSynthesis.onvoiceschanged = loadWebSpeechVoices;
-            }
+            drawIdleSoundBar();
         });
 
         function syncAllTextViews(origin) {
@@ -708,17 +798,29 @@
             return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
         }
 
+        // MP4 최우선 코덱 선택기
         function pickSupportedMimeType(preferredFormat) {
-            const mp4Candidates = ['video/mp4;codecs=avc1,mp4a.40.2', 'video/mp4'];
-            const webmCandidates = ['video/webm;codecs=vp9,opus', 'video/webm'];
-            let candidates = preferredFormat === 'mp4' ? [...mp4Candidates, ...webmCandidates] : [...webmCandidates, ...mp4Candidates];
+            const mp4Candidates = [
+                'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+                'video/mp4;codecs=avc1,mp4a.40.2',
+                'video/mp4;codecs=h264,aac',
+                'video/mp4'
+            ];
+            const webmCandidates = [
+                'video/webm;codecs=vp9,opus',
+                'video/webm;codecs=vp8,opus',
+                'video/webm'
+            ];
+            const candidates = preferredFormat === 'webm'
+                ? [...webmCandidates, ...mp4Candidates]
+                : [...mp4Candidates, ...webmCandidates];
 
             for (const mime of candidates) {
                 if (window.MediaRecorder && MediaRecorder.isTypeSupported(mime)) {
                     return { mimeType: mime, ext: mime.includes('mp4') ? 'mp4' : 'webm' };
                 }
             }
-            return { mimeType: '', ext: 'webm' };
+            return { mimeType: '', ext: 'mp4' };
         }
 
         function toggleLivePreviewVisibility() {
@@ -728,61 +830,208 @@
             else liveVideo.classList.add('hidden');
         }
 
+        // 모니터링 볼륨 제어 (녹화 스트림 GainNode=1.0과는 완전히 분리됨)
+        function updateMonitorVolume(val) {
+            const num = parseInt(val, 10);
+            document.getElementById('recMonitorVolText').textContent = `${num}%`;
+            isMonitorMuted = (num === 0);
+            if (num > 0) lastMonitorVol = num / 100;
+
+            const btn = document.getElementById('btnMonitorMute');
+            btn.textContent = isMonitorMuted ? '🔇 모니터 음소거' : '🔊 모니터 켜짐';
+
+            if (recMonitorGainNode && recAudioCtx) {
+                recMonitorGainNode.gain.setValueAtTime(num / 100, recAudioCtx.currentTime);
+            }
+        }
+
+        function toggleMonitorMute() {
+            const slider = document.getElementById('recMonitorVolume');
+            if (isMonitorMuted) {
+                const targetPct = Math.max(20, Math.round(lastMonitorVol * 100));
+                slider.value = targetPct;
+                updateMonitorVolume(targetPct);
+            } else {
+                slider.value = 0;
+                updateMonitorVolume(0);
+            }
+        }
+
+        // 사운드 바 대기 눈금 그리기
+        function drawIdleSoundBar() {
+            const canvas = document.getElementById('recSoundBarCanvas');
+            if (!canvas) return;
+            const dpr = window.devicePixelRatio || 1;
+            const rect = canvas.getBoundingClientRect();
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+            const ctx = canvas.getContext('2d');
+            ctx.scale(dpr, dpr);
+
+            ctx.fillStyle = '#030508';
+            ctx.fillRect(0, 0, rect.width, rect.height);
+
+            const bars = 48;
+            const gap = 2;
+            const barW = (rect.width - (bars - 1) * gap) / bars;
+            for (let i = 0; i < bars; i++) {
+                ctx.fillStyle = '#1e293b';
+                ctx.fillRect(i * (barW + gap), rect.height - 6, barW, 4);
+            }
+            document.getElementById('recAudioDbLabel').textContent = '-∞ dB';
+        }
+
+        // 실시간 스튜디오 사운드 바 렌더링
+        function renderStudioSoundBar() {
+            if (!isRecording || !recAnalyser) {
+                drawIdleSoundBar();
+                return;
+            }
+            const canvas = document.getElementById('recSoundBarCanvas');
+            const dpr = window.devicePixelRatio || 1;
+            const rect = canvas.getBoundingClientRect();
+            if (canvas.width !== Math.floor(rect.width * dpr)) {
+                canvas.width = rect.width * dpr;
+                canvas.height = rect.height * dpr;
+            }
+            const ctx = canvas.getContext('2d');
+            ctx.save();
+            ctx.scale(dpr, dpr);
+
+            const freqLen = recAnalyser.frequencyBinCount;
+            const freqData = new Uint8Array(freqLen);
+            const timeData = new Uint8Array(recAnalyser.fftSize);
+            recAnalyser.getByteFrequencyData(freqData);
+            recAnalyser.getByteTimeDomainData(timeData);
+
+            // RMS 데시벨(dB) 계산
+            let sumSquares = 0;
+            for (let i = 0; i < timeData.length; i++) {
+                const norm = (timeData[i] - 128) / 128;
+                sumSquares += norm * norm;
+            }
+            const rms = Math.sqrt(sumSquares / timeData.length);
+            const db = rms > 0.0001 ? Math.max(-60, Math.round(20 * Math.log10(rms))) : -60;
+            const dbLabel = document.getElementById('recAudioDbLabel');
+            dbLabel.textContent = db <= -60 ? '-∞ dB' : `${db} dB`;
+            dbLabel.className = db > -6
+                ? 'text-[11px] font-mono-tech font-bold text-rose-400'
+                : db > -20
+                    ? 'text-[11px] font-mono-tech font-bold text-emerald-400'
+                    : 'text-[11px] font-mono-tech font-bold text-sky-400';
+
+            ctx.fillStyle = '#030508';
+            ctx.fillRect(0, 0, rect.width, rect.height);
+
+            const bars = 48;
+            const gap = 2;
+            const barW = (rect.width - (bars - 1) * gap) / bars;
+            const step = Math.max(1, Math.floor((freqLen * 0.75) / bars));
+
+            for (let i = 0; i < bars; i++) {
+                let sum = 0;
+                for (let j = 0; j < step; j++) {
+                    sum += freqData[i * step + j] || 0;
+                }
+                const avg = sum / step;
+                const ratio = Math.min(1, avg / 235);
+                const barH = Math.max(4, ratio * (rect.height - 6));
+
+                // 스튜디오 그라데이션 (에메랄드 -> 앰버 -> 로즈)
+                const grad = ctx.createLinearGradient(0, rect.height, 0, 0);
+                grad.addColorStop(0, '#10b981');
+                grad.addColorStop(0.65, '#38bdf8');
+                grad.addColorStop(0.85, '#f59e0b');
+                grad.addColorStop(1, '#f43f5e');
+
+                ctx.fillStyle = ratio > 0.02 ? grad : '#1e293b';
+                ctx.fillRect(i * (barW + gap), rect.height - barH - 2, barW, barH);
+            }
+
+            ctx.restore();
+            recSoundBarAnimId = requestAnimationFrame(renderStudioSoundBar);
+        }
+
         async function startLiveRecording() {
             try {
                 const resChoice = document.getElementById('recResolution').value;
                 const bitrate = parseInt(document.getElementById('recBitrate').value, 10);
                 const formatPref = document.getElementById('recFormat').value;
-                const mixMic = document.getElementById('recMixMic').checked;
 
                 const videoConstraints = { frameRate: { ideal: 30, max: 60 } };
                 if (resChoice === '1080') { videoConstraints.width = 1920; videoConstraints.height = 1080; }
                 else if (resChoice === '720') { videoConstraints.width = 1280; videoConstraints.height = 720; }
 
+                // 마이크는 절대 호출하지 않고 인터넷/시스템 방송 오디오만 캡처
                 recDisplayStream = await navigator.mediaDevices.getDisplayMedia({
                     video: videoConstraints,
-                    audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
+                    audio: {
+                        echoCancellation: false,
+                        noiseSuppression: false,
+                        autoGainControl: false
+                    }
                 });
 
                 const videoTrack = recDisplayStream.getVideoTracks()[0];
+                const settings = videoTrack.getSettings();
+                if (settings.width && settings.height) {
+                    document.getElementById('recResolutionBadge').textContent = `${settings.width}×${settings.height} @ ${Math.round(settings.frameRate || 30)}fps`;
+                }
                 videoTrack.onended = () => { if (isRecording) stopLiveRecording(); };
 
                 const liveVideo = document.getElementById('recLiveVideo');
                 liveVideo.srcObject = recDisplayStream;
+                liveVideo.muted = true; // 이중 하울링 방지 (모니터링은 Web Audio GainNode로 제어)
                 document.getElementById('recVideoPlaceholder').classList.add('hidden');
 
                 const finalTracks = [videoTrack];
                 const displayAudioTracks = recDisplayStream.getAudioTracks();
 
-                if (displayAudioTracks.length === 0 && !mixMic) {
-                    alert("⚠️ [주의] 오디오 공유가 체크되지 않았습니다. 소리 없이 녹화될 수 있습니다.");
-                }
-
-                if (mixMic) {
-                    try {
-                        recMicStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-                        recMixAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                        const dest = recMixAudioCtx.createMediaStreamDestination();
-                        if (displayAudioTracks.length > 0) {
-                            recMixAudioCtx.createMediaStreamSource(new MediaStream([displayAudioTracks[0]])).connect(dest);
-                        }
-                        recMixAudioCtx.createMediaStreamSource(recMicStream).connect(dest);
-                        dest.stream.getAudioTracks().forEach(t => finalTracks.push(t));
-                    } catch (_) {
-                        if (displayAudioTracks.length > 0) finalTracks.push(displayAudioTracks[0]);
-                    }
+                if (displayAudioTracks.length === 0) {
+                    alert("⚠️ [주의] 공유 팝업에서 '오디오 공유'가 선택되지 않았습니다. 소리가 녹음되지 않을 수 있습니다.");
                 } else {
-                    if (displayAudioTracks.length > 0) finalTracks.push(displayAudioTracks[0]);
+                    // 독립 Web Audio 파이프라인 구축:
+                    // Source(인터넷 오디오) ---> [Fixed Gain = 1.0] ---> MediaStreamDestination (녹화 파일용 100% 고정)
+                    //                      \--> [AnalyserNode] (실시간 사운드 바)
+                    //                      \--> [Monitor Gain] ---> Speakers (사용자 볼륨 조절용, 녹화에 영향 0%)
+                    recAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                    const sourceNode = recAudioCtx.createMediaStreamSource(new MediaStream([displayAudioTracks[0]]));
+
+                    const fixedRecordGain = recAudioCtx.createGain();
+                    fixedRecordGain.gain.value = 1.0; // 녹화 음량 100% 영구 고정
+
+                    const recordDest = recAudioCtx.createMediaStreamDestination();
+                    sourceNode.connect(fixedRecordGain);
+                    fixedRecordGain.connect(recordDest);
+
+                    recAnalyser = recAudioCtx.createAnalyser();
+                    recAnalyser.fftSize = 256;
+                    recAnalyser.smoothingTimeConstant = 0.78;
+                    sourceNode.connect(recAnalyser);
+
+                    recMonitorGainNode = recAudioCtx.createGain();
+                    const initialSliderVal = parseInt(document.getElementById('recMonitorVolume').value, 10) || 0;
+                    recMonitorGainNode.gain.value = initialSliderVal / 100;
+                    sourceNode.connect(recMonitorGainNode);
+                    recMonitorGainNode.connect(recAudioCtx.destination);
+
+                    recordDest.stream.getAudioTracks().forEach(t => finalTracks.push(t));
                 }
 
                 const combinedStream = new MediaStream(finalTracks);
                 const { mimeType, ext } = pickSupportedMimeType(formatPref);
                 recordedFileExt = ext;
-                document.getElementById('recCodecTag').textContent = mimeType ? mimeType.split(';')[0].toUpperCase() : 'WEBM';
+                document.getElementById('recCodecTag').textContent = mimeType
+                    ? mimeType.split(';')[0].toUpperCase()
+                    : ext.toUpperCase();
 
                 recordedChunks = [];
                 recordedBytes = 0;
-                screenRecorder = new MediaRecorder(combinedStream, { videoBitsPerSecond: bitrate, mimeType: mimeType || undefined });
+                screenRecorder = new MediaRecorder(combinedStream, {
+                    videoBitsPerSecond: bitrate,
+                    audioBitsPerSecond: 192000,
+                    mimeType: mimeType || undefined
+                });
 
                 screenRecorder.ondataavailable = (e) => {
                     if (e.data && e.data.size > 0) {
@@ -801,8 +1050,9 @@
                 recPausedAccumulatedMs = 0;
                 bgWorker.postMessage('start');
 
+                if (recAnalyser) renderStudioSoundBar();
                 updateRecordingControlsUI('recording');
-                showToast('라이브 방송 및 오디오 녹화가 시작되었습니다!', 'success');
+                showToast('인터넷 방송 MP4 녹화가 시작되었습니다! (오디오 100% 고정)', 'success');
             } catch (err) {
                 console.error(err);
                 cleanupRecordingStreams();
@@ -829,22 +1079,27 @@
             isRecording = false;
             isRecPaused = false;
             bgWorker.postMessage('stop');
+            if (recSoundBarAnimId) cancelAnimationFrame(recSoundBarAnimId);
             if (screenRecorder && screenRecorder.state !== 'inactive') screenRecorder.stop();
             cleanupRecordingStreams();
+            drawIdleSoundBar();
             updateRecordingControlsUI('idle');
         }
 
         function cleanupRecordingStreams() {
             if (recDisplayStream) { recDisplayStream.getTracks().forEach(t => t.stop()); recDisplayStream = null; }
-            if (recMicStream) { recMicStream.getTracks().forEach(t => t.stop()); recMicStream = null; }
-            if (recMixAudioCtx) { recMixAudioCtx.close().catch(() => {}); recMixAudioCtx = null; }
+            if (recAudioCtx) { recAudioCtx.close().catch(() => {}); recAudioCtx = null; }
+            recAnalyser = null;
+            recMonitorGainNode = null;
             document.getElementById('recLiveVideo').srcObject = null;
             document.getElementById('recVideoPlaceholder').classList.remove('hidden');
+            document.getElementById('recResolutionBadge').textContent = 'NO SIGNAL';
         }
 
         function finalizeRecordedVideo() {
             if (recordedChunks.length === 0) return;
-            const blob = new Blob(recordedChunks, { type: recordedFileExt === 'mp4' ? 'video/mp4' : 'video/webm' });
+            const mimeType = recordedFileExt === 'mp4' ? 'video/mp4' : 'video/webm';
+            const blob = new Blob(recordedChunks, { type: mimeType });
             if (recordedBlobUrl) URL.revokeObjectURL(recordedBlobUrl);
             recordedBlobUrl = URL.createObjectURL(blob);
 
@@ -852,17 +1107,21 @@
             playbackVideo.src = recordedBlobUrl;
             playbackVideo.classList.remove('hidden');
 
+            const nameInput = document.getElementById('recDownloadFilename');
+            nameInput.value = (nameInput.value || 'live_broadcast_record').replace(/\.(mp4|webm)$/i, '') + '.' + recordedFileExt;
+
             const sizeText = formatBytes(blob.size);
             document.getElementById('recSavedSizeBadge').textContent = `${recordedFileExt.toUpperCase()} · ${sizeText}`;
+            document.getElementById('recSavedMeta').textContent = `녹화 완료 (${sizeText}) · 인터넷 원음 100% 고정 저장 준비됨`;
             document.getElementById('btnDownloadRecording').disabled = false;
-            showToast('녹화 파일이 성공적으로 생성되었습니다!', 'success');
+            showToast(`${recordedFileExt.toUpperCase()} 녹화 파일이 완성되었습니다!`, 'success');
         }
 
         function downloadRecordedVideo() {
             if (!recordedBlobUrl) return;
             const a = document.createElement('a');
             a.href = recordedBlobUrl;
-            a.download = (document.getElementById('recDownloadFilename').value || 'live_record').replace(/\.(mp4|webm)$/i, '') + '.' + recordedFileExt;
+            a.download = (document.getElementById('recDownloadFilename').value || 'live_broadcast_record').replace(/\.(mp4|webm)$/i, '') + '.' + recordedFileExt;
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
@@ -872,15 +1131,45 @@
             const btnStart = document.getElementById('btnRecStart');
             const btnPause = document.getElementById('btnRecPause');
             const btnStop = document.getElementById('btnRecStop');
+            const panelDot = document.getElementById('recPanelDot');
+            const stateText = document.getElementById('recStateText');
+            const globalDot = document.getElementById('globalRecDot');
+            const globalLabel = document.getElementById('globalRecLabel');
+            const globalTimer = document.getElementById('globalRecTimer');
+
             if (state === 'recording') {
                 btnStart.disabled = true; btnPause.disabled = false; btnStop.disabled = false;
+                document.getElementById('btnRecPauseIcon').textContent = '⏸️';
+                document.getElementById('btnRecPauseText').textContent = '일시정지';
+                panelDot.className = 'w-2.5 h-2.5 rounded-full bg-rose-500 rec-dot';
+                stateText.textContent = 'ON AIR · RECORDING';
+                stateText.className = 'uppercase tracking-wider font-mono-tech text-rose-400 font-bold';
+                globalDot.className = 'w-2 h-2 rounded-full bg-rose-500 rec-dot';
+                globalLabel.textContent = 'REC';
+                globalTimer.classList.remove('hidden');
             } else if (state === 'paused') {
                 btnStart.disabled = true; btnPause.disabled = false; btnStop.disabled = false;
+                document.getElementById('btnRecPauseIcon').textContent = '▶️';
+                document.getElementById('btnRecPauseText').textContent = '재개';
+                panelDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400';
+                stateText.textContent = 'PAUSED';
+                stateText.className = 'uppercase tracking-wider font-mono-tech text-amber-400 font-bold';
+                globalDot.className = 'w-2 h-2 rounded-full bg-amber-400';
+                globalLabel.textContent = 'PAUSED';
             } else {
                 btnStart.disabled = false; btnPause.disabled = true; btnStop.disabled = true;
+                document.getElementById('btnRecPauseIcon').textContent = '⏸️';
+                document.getElementById('btnRecPauseText').textContent = '일시정지';
+                panelDot.className = 'w-2.5 h-2.5 rounded-full bg-slate-600';
+                stateText.textContent = 'READY TO CAPTURE';
+                stateText.className = 'uppercase tracking-wider font-mono-tech text-slate-400';
+                globalDot.className = 'w-2 h-2 rounded-full bg-slate-500';
+                globalLabel.textContent = 'STANDBY';
+                globalTimer.classList.add('hidden');
             }
         }
 
+        // Whisper AI 받아쓰기 모듈
         async function ensureWhisperModel() {
             if (whisperTranscriber) return whisperTranscriber;
             if (isWhisperLoading) return null;
@@ -909,6 +1198,9 @@
                     return;
                 }
                 isSttCapturing = true;
+                document.getElementById('btnStartCapture').disabled = true;
+                document.getElementById('btnStopCapture').disabled = false;
+
                 sttAudioContext = new (window.AudioContext || window.webkitAudioContext)();
                 sttAnalyserNode = sttAudioContext.createAnalyser();
                 sttAudioContext.createMediaStreamSource(new MediaStream([audioTracks[0]])).connect(sttAnalyserNode);
@@ -971,12 +1263,15 @@
 
         function stopTabAudioCapture() {
             isSttCapturing = false;
+            document.getElementById('btnStartCapture').disabled = false;
+            document.getElementById('btnStopCapture').disabled = true;
             if (sttLevelAnimId) cancelAnimationFrame(sttLevelAnimId);
             if (sttMediaStream) { sttMediaStream.getTracks().forEach(t => t.stop()); sttMediaStream = null; }
             document.getElementById('audioLevelBar').style.width = '0%';
             setCaptureStatus('받아쓰기 중지', 'idle');
         }
 
+        // 번역 및 TTS 모듈
         function swapLanguages() {
             const src = document.getElementById('srcLang');
             const tgt = document.getElementById('tgtLang');
@@ -1016,10 +1311,9 @@
             } catch (_) {}
         }
 
-        // One audio player for all previews. A new request cancels the previous one.
         let ttsAudio = null, ttsObjectUrl = null, ttsRequest = null, ttsSerial = 0;
         function setTtsState(message) {
-            for (const id of ['webTtsStatus','ttsPlaybackStatus']) {
+            for (const id of ['webTtsStatus', 'ttsPlaybackStatus']) {
                 const el = document.getElementById(id); if (el) el.textContent = message;
             }
             const pause = document.getElementById('mp3PauseButton');
@@ -1040,7 +1334,7 @@
         function toggleTtsPause() {
             const a = ttsAudio && !ttsAudio.ended ? ttsAudio : document.getElementById('mp3AudioPlayer');
             if (!a || !a.src) { setTtsState('● 재생할 음성이 없습니다'); return; }
-            if (a.paused) { a.play().then(()=>setTtsState('▶️ 재생 중')).catch(e=>setTtsState('오류: '+e.message)); }
+            if (a.paused) { a.play().then(() => setTtsState('▶️ 재생 중')).catch(e => setTtsState('오류: ' + e.message)); }
             else { a.pause(); setTtsState('⏸️ 일시정지'); }
         }
         async function playTtsText(text, language, gender, rate) {
@@ -1050,37 +1344,44 @@
             setTtsState('⏳ 음성 생성 중…');
             try {
                 const res = await fetch('http://127.0.0.1:8765/tts', {
-                    method:'POST', headers:{'Content-Type':'application/json'}, signal:controller.signal,
-                    body:JSON.stringify({text, language, gender, rate})
+                    method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: controller.signal,
+                    body: JSON.stringify({ text, language, gender, rate })
                 });
-                if (!res.ok) throw new Error((await res.text()).slice(0,160));
+                if (!res.ok) throw new Error((await res.text()).slice(0, 160));
                 const blob = await res.blob();
                 if (serial !== ttsSerial) return;
                 ttsObjectUrl = URL.createObjectURL(blob);
                 const audio = new Audio(ttsObjectUrl); ttsAudio = audio;
-                audio.onended = () => { if(serial===ttsSerial) setTtsState('✓ 재생 완료'); };
-                audio.onerror = () => { if(serial===ttsSerial) setTtsState('❌ 오디오 재생 오류'); };
+                audio.onended = () => { if (serial === ttsSerial) setTtsState('✓ 재생 완료'); };
+                audio.onerror = () => { if (serial === ttsSerial) setTtsState('❌ 오디오 재생 오류'); };
                 await audio.play();
-                if (serial===ttsSerial) setTtsState('▶️ 재생 중');
-            } catch(e) {
-                if(e.name !== 'AbortError' && serial===ttsSerial) setTtsState('❌ 서버 오류: '+e.message);
-            } finally { if(ttsRequest===controller) ttsRequest=null; }
+                if (serial === ttsSerial) setTtsState('▶️ 재생 중');
+            } catch (e) {
+                if (e.name !== 'AbortError' && serial === ttsSerial) setTtsState('❌ 서버 오류: ' + e.message);
+            } finally { if (ttsRequest === controller) ttsRequest = null; }
         }
-        function loadWebSpeechVoices() { /* Browser voices intentionally replaced by shared TTS server. */ }
         function speakWebTts(target) {
-            const text = (target==='src' ? document.getElementById('txtSrc') : document.getElementById('txtTgt')).value.trim();
+            const text = (target === 'src' ? document.getElementById('txtSrc') : document.getElementById('txtTgt')).value.trim();
             if (!text) { setTtsState('⚠️ 읽을 문장이 없습니다'); return; }
-            const lang = 'auto';
             const gender = document.getElementById('webTtsVoiceSelect').value;
             const speed = parseFloat(document.getElementById('webTtsRate').value);
             const rate = speed < 1 ? '-20%' : speed > 1 ? '+20%' : '+0%';
-            playTtsText(text, lang, gender, rate);
+            playTtsText(text, 'auto', gender, rate);
         }
         function pauseOrResumeWebTts() { toggleTtsPause(); }
         function stopWebTts() { stopAllTts(); }
 
         function selectMp3Source(sourceType) {
             selectedMp3Source = sourceType;
+            const srcBtn = document.getElementById('srcChoiceBtn');
+            const tgtBtn = document.getElementById('tgtChoiceBtn');
+            if (sourceType === 'src') {
+                srcBtn.className = 'py-2.5 px-3 rounded-xl text-xs font-bold border-2 border-indigo-500 bg-indigo-950/60 text-indigo-200 transition-all';
+                tgtBtn.className = 'py-2.5 px-3 rounded-xl text-xs font-semibold border border-slate-700 bg-slate-900 text-slate-300 hover:bg-slate-800 transition-all';
+            } else {
+                tgtBtn.className = 'py-2.5 px-3 rounded-xl text-xs font-bold border-2 border-indigo-500 bg-indigo-950/60 text-indigo-200 transition-all';
+                srcBtn.className = 'py-2.5 px-3 rounded-xl text-xs font-semibold border border-slate-700 bg-slate-900 text-slate-300 hover:bg-slate-800 transition-all';
+            }
             document.getElementById('mp3TextEditor').value = sourceType === 'src' ? document.getElementById('txtSrc').value : document.getElementById('txtTgt').value;
             updateMp3CharCount();
         }
@@ -1096,34 +1397,20 @@
 
         async function fetchTtsAudioArrayBuffer(text, accentCode) {
             const response = await fetch('http://127.0.0.1:8765/tts', {
-                method: 'POST', headers: {'Content-Type':'application/json'},
-                body: JSON.stringify({text, language: accentCode, gender: document.getElementById("mp3GenderSelect").value, rate: document.getElementById("mp3SpeedSelect").value})
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    text,
+                    language: accentCode,
+                    gender: document.getElementById("mp3GenderSelect").value,
+                    rate: document.getElementById("mp3SpeedSelect").value
+                })
             });
             if (!response.ok) {
                 const message = await response.text();
-                throw new Error('Windows TTS 서버 오류 ('+response.status+'): '+message.slice(0,180));
+                throw new Error('Windows TTS 서버 오류 (' + response.status + '): ' + message.slice(0, 180));
             }
             return await response.arrayBuffer();
         }
-
-        function encodeFloat32ToMp3Blob(float32Samples, sampleRate) {
-            const encoder = new lamejs.Mp3Encoder(1, sampleRate, 128);
-            const int16 = new Int16Array(float32Samples.length);
-            for (let i = 0; i < float32Samples.length; i++) {
-                const s = Math.max(-1, Math.min(1, float32Samples[i]));
-                int16[i] = s < 0 ? s * 0x8000 : s * 0x7FFF;
-            }
-            const chunks = [];
-            const block = 1152;
-            for (let i = 0; i < int16.length; i += block) {
-                const buf = encoder.encodeBuffer(int16.subarray(i, i + block));
-                if (buf.length > 0) chunks.push(buf);
-            }
-            const end = encoder.flush();
-            if (end.length > 0) chunks.push(end);
-            return new Blob(chunks, { type: 'audio/mp3' });
-        }
-
 
         async function previewEvergreenMp3() {
             const text = document.getElementById('mp3TextEditor').value.trim();
@@ -1144,7 +1431,7 @@
             try {
                 const arrayBuf = await fetchTtsAudioArrayBuffer(text, accentCode);
                 if (!arrayBuf.byteLength) throw new Error('빈 MP3가 반환되었습니다.');
-                const mp3Blob = new Blob([arrayBuf], {type:'audio/mpeg'});
+                const mp3Blob = new Blob([arrayBuf], { type: 'audio/mpeg' });
                 if (currentMp3BlobUrl) URL.revokeObjectURL(currentMp3BlobUrl);
                 currentMp3Blob = mp3Blob;
                 currentMp3BlobUrl = URL.createObjectURL(mp3Blob);
@@ -1153,7 +1440,7 @@
                 status.textContent = 'MP3 생성 완료. 아래 재생 버튼으로 확인한 뒤 저장하세요.';
                 showToast('MP3 생성 완료!', 'success');
             } catch (err) {
-                status.textContent = 'MP3 생성 실패: '+err.message+' | START_TTS_SERVER.bat 실행 및 인터넷 연결을 확인하세요.';
+                status.textContent = 'MP3 생성 실패: ' + err.message + ' | START_TTS_SERVER.bat 실행 및 인터넷 연결을 확인하세요.';
                 showToast('MP3 생성 실패: 서버 연결을 확인하세요.', 'warning');
             } finally { button.disabled = false; }
         }
@@ -1168,17 +1455,13 @@
             document.body.removeChild(a);
         }
 
-        function previewBrowserSpeech() {
-            const text = document.getElementById('mp3TextEditor').value.trim();
-            if (!text) return;
-            previewEvergreenMp3();
+        function setCaptureStatus(message, state = 'idle') {
+            document.getElementById('captureStatusText').textContent = message;
+            document.getElementById('captureStatusDot').className = 'w-2.5 h-2.5 rounded-full shrink-0 ' + (state === 'active' ? 'bg-emerald-400' : state === 'error' ? 'bg-rose-500' : state === 'loading' ? 'bg-amber-400' : 'bg-slate-500');
+            document.getElementById('globalSttLabel').textContent = message.slice(0, 24);
+            document.getElementById('globalSttDot').className = 'w-2 h-2 rounded-full ' + (state === 'active' ? 'bg-emerald-400' : state === 'error' ? 'bg-rose-500' : state === 'loading' ? 'bg-amber-400' : 'bg-slate-500');
         }
 
-        function setCaptureStatus(message, state='idle') {
-            document.getElementById('captureStatusText').textContent = message;
-            document.getElementById('captureStatusDot').className = 'w-2.5 h-2.5 rounded-full shrink-0 '+(state==='active'?'bg-emerald-400':state==='error'?'bg-rose-500':state==='loading'?'bg-amber-400':'bg-slate-500');
-            document.getElementById('globalSttLabel').textContent = message.slice(0,30);
-        }
         let micRecognition = null;
         let micShouldRun = false;
         function startMicRecognition() {
@@ -1192,34 +1475,35 @@
             micRecognition.interimResults = true;
             let interim = '';
             micRecognition.onresult = event => {
-                for (let i=event.resultIndex;i<event.results.length;i++) {
+                for (let i = event.resultIndex; i < event.results.length; i++) {
                     const text = event.results[i][0].transcript.trim();
                     if (event.results[i].isFinal && text) {
-                        const field=document.getElementById('txtSrc');
-                        field.value += (field.value.trim()?'\n':'')+text;
+                        const field = document.getElementById('txtSrc');
+                        field.value += (field.value.trim() ? '\n' : '') + text;
                         syncAllTextViews('src');
-                        if(document.getElementById('autoTranslateCheck').checked) runParallelTranslate(true);
-                    } else interim=text;
+                        if (document.getElementById('autoTranslateCheck').checked) runParallelTranslate(true);
+                    } else interim = text;
                 }
-                setCaptureStatus('마이크 인식 중'+(interim?' · '+interim.slice(0,55):''),'active');
+                setCaptureStatus('마이크 인식 중' + (interim ? ' · ' + interim.slice(0, 55) : ''), 'active');
             };
-            micRecognition.onerror = e => setCaptureStatus('마이크 인식 오류: '+e.error,'error');
-            micRecognition.onend = () => {if(micShouldRun) {try{micRecognition.start();}catch(e){setCaptureStatus(e.message,'error');}}};
-            try {micRecognition.start(); setCaptureStatus('마이크 연결 중…','loading');} catch(e){setCaptureStatus(e.message,'error');}
-            document.getElementById('btnMicStart').disabled=true;
-            document.getElementById('btnMicStop').disabled=false;
+            micRecognition.onerror = e => setCaptureStatus('마이크 인식 오류: ' + e.error, 'error');
+            micRecognition.onend = () => { if (micShouldRun) { try { micRecognition.start(); } catch (e) { setCaptureStatus(e.message, 'error'); } } };
+            try { micRecognition.start(); setCaptureStatus('마이크 연결 중…', 'loading'); } catch (e) { setCaptureStatus(e.message, 'error'); }
+            document.getElementById('btnMicStart').disabled = true;
+            document.getElementById('btnMicStop').disabled = false;
         }
-        function stopMicRecognition(){
-            micShouldRun=false;
-            if(micRecognition){try{micRecognition.abort();}catch(e){} micRecognition=null;}
-            document.getElementById('btnMicStart').disabled=false;
-            document.getElementById('btnMicStop').disabled=true;
+        function stopMicRecognition() {
+            micShouldRun = false;
+            if (micRecognition) { try { micRecognition.abort(); } catch (e) { } micRecognition = null; }
+            document.getElementById('btnMicStart').disabled = false;
+            document.getElementById('btnMicStop').disabled = true;
         }
-        function downloadTranscript(){
-            const txt=document.getElementById('txtSrc').value;
-            if(!txt.trim()){showToast('저장할 문서가 없습니다.','warning');return;}
-            const url=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'}));
-            const a=document.createElement('a');a.href=url;a.download='Evergreen26_transcript.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+        function downloadTranscript() {
+            const txt = document.getElementById('txtSrc').value;
+            if (!txt.trim()) { showToast('저장할 문서가 없습니다.', 'warning'); return; }
+            const url = URL.createObjectURL(new Blob([txt], { type: 'text/plain;charset=utf-8' }));
+            const a = document.createElement('a'); a.href = url; a.download = 'Evergreen26_transcript.txt'; a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 2000);
         }
     </script>
 </body>
